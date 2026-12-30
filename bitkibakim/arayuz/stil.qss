@@ -1,0 +1,86 @@
+/* BitkiBakım görünümü */
+* { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif; font-size: 14px; color: #2d3430; }
+QMainWindow, QDialog, QStackedWidget { background: white; }
+QStatusBar { background: #f4f6f4; color: #78807b; border-top: 1px solid #d5dbd7; }
+QStatusBar::item { border: none; }
+
+/* yan menü */
+#yanMenu { background: #f4f6f4; border-right: 1px solid #d5dbd7; }
+#lblLogo { font-size: 24px; font-weight: bold; color: #2f7d4f; }
+#lblSurum { color: #78807b; font-size: 11px; }
+#yanMenu QPushButton { text-align: left; padding: 12px 16px; border: 2px solid transparent;
+    border-radius: 8px; background: transparent; font-size: 15px; font-weight: normal; }
+#yanMenu QPushButton:hover { background: #e8eee9; }
+#yanMenu QPushButton:checked { background: #deeee4; border: 2px solid #2f7d4f;
+    color: #2f7d4f; font-weight: bold; }
+
+/* başlıklar */
+#lblBaslik, #lblBitkiAdi { font-size: 26px; font-weight: bold; }
+#lblTarih, #lblBitkiTur, #lblZorunlu { color: #78807b; }
+#lblTabloBaslik, #lblGecmisBaslik, #lblYaklasanBaslik, #lblHatirlatmaBaslik,
+#lblAylikBaslik, #lblDagilimBaslik { font-size: 16px; font-weight: bold; }
+#lblBos { color: #78807b; padding: 24px; border: 1px dashed #c5ccc7; border-radius: 10px; }
+
+/* özet kartları */
+#kartToplam, #kartEnCok, #kartBuAy { background: #f4f6f4; border: 1px solid #d5dbd7; border-radius: 10px; }
+#kartBekleyen { background: #deeee4; border: 1px solid #2f7d4f; border-radius: 10px; }
+#kartGeciken, #kartGecikmeOrani { background: #f7e1de; border: 1px solid #b83e34; border-radius: 10px; }
+#lblToplamBaslik, #lblBekleyenBaslik, #lblGecikenBaslik, #lblEnCokBaslik,
+#lblGecikmeBaslik, #lblBuAyBaslik, #lblSulamaBaslik, #lblGubreBaslik { color: #78807b; font-size: 13px; }
+#lblToplamDeger, #lblBekleyenDeger, #lblGecikenDeger { font-size: 34px; font-weight: bold; }
+#lblBekleyenDeger { color: #2f7d4f; }
+#lblGecikenDeger { color: #b83e34; }
+#lblGecikmeOrani { color: #b83e34; font-size: 26px; font-weight: bold; }
+#lblEnCok, #lblBuAy { color: #2f7d4f; font-size: 26px; font-weight: bold; }
+
+/* ana panel sağ sütun */
+#sagPanel { background: #f4f6f4; border: 1px solid #d5dbd7; border-radius: 10px; }
+#lstYaklasan { background: transparent; border: none; outline: none; }
+#lstYaklasan::item { background: transparent; border: none; }
+#yaklasanKart { background: white; border: 1px solid #d5dbd7; border-radius: 8px; padding: 6px 10px; }
+#lblHatirlatma { background: #fff3d6; border: 1px solid #d6aa3c; border-radius: 8px; padding: 12px; }
+#lblHatirlatma[durum="ok"] { background: #deeee4; border-color: #2f7d4f; }
+
+/* bitki detayı */
+#solPanel { background: #f4f6f4; border: 1px solid #d5dbd7; border-radius: 10px; }
+#lblFoto { background: white; border: 1px solid #d5dbd7; border-radius: 8px; color: #78807b; }
+#lblKonumAd, #lblIsikAd, #lblSulamaAd, #lblGubreAd, #lblEdinmeAd, #lblNotAd { color: #78807b; font-size: 12px; margin-top: 8px; }
+#lblKonum, #lblIsik, #lblSulamaAraligi, #lblGubreAraligi, #lblEdinme { font-size: 15px; font-weight: bold; }
+#kartSulama { background: #deeee4; border: 1px solid #2f7d4f; border-radius: 10px; }
+#kartGubre { background: #fff3d6; border: 1px solid #d6aa3c; border-radius: 10px; }
+#kartSulama[durum="gecikti"], #kartGubre[durum="gecikti"] { background: #f7e1de; border: 1px solid #b83e34; }
+#lblSonrakiSulama, #lblSonrakiGubre { font-size: 17px; font-weight: bold; }
+QGroupBox { border: 1px solid #d5dbd7; border-radius: 10px; margin-top: 16px;
+    padding: 18px 12px 12px 12px; background: #f4f6f4; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; left: 14px; padding: 0 6px; }
+
+/* raporlar */
+#grafikAylikKutu, #grafikDagilimKutu { border: 1px solid #d5dbd7; border-radius: 10px; background: white; }
+
+/* tablolar */
+QTableWidget { border: 1px solid #d5dbd7; background: white; gridline-color: #e8ece9;
+    selection-background-color: #cfe6d7; selection-color: #2d3430; outline: none; }
+QTableWidget::item { padding: 6px 8px; }
+QHeaderView::section { background: #2d3430; color: white; padding: 9px 8px; border: none; font-weight: bold; }
+
+/* giriş alanları */
+QLineEdit, QComboBox, QDateEdit, QPlainTextEdit { border: 1px solid #9aa39d; border-radius: 6px;
+    padding: 7px 10px; background: white; min-height: 20px; }
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QPlainTextEdit:focus { border: 2px solid #2f7d4f; padding: 6px 9px; }
+QLineEdit:read-only { background: #f4f6f4; }
+QComboBox::drop-down, QDateEdit::drop-down { border: none; width: 28px; }
+QComboBox::down-arrow, QDateEdit::down-arrow { image: url({OK_ASAGI}); width: 12px; height: 8px; margin-right: 8px; }
+QComboBox QAbstractItemView { background: white; border: 1px solid #9aa39d;
+    selection-background-color: #deeee4; selection-color: #2d3430; outline: none; }
+
+/* düğmeler */
+QPushButton { border: 2px solid #2d3430; border-radius: 8px; padding: 9px 20px; background: white; font-weight: bold; }
+QPushButton:hover { background: #f0f3f1; }
+QPushButton:pressed { background: #e3e7e4; }
+QPushButton:disabled { color: #9aa39d; border-color: #c5ccc7; background: #f4f6f4; }
+#btnYapildi, #btnYeni, #btnKayitEkle, #btnCsv, #btnKaydet { background: #2f7d4f; border-color: #2f7d4f; color: white; }
+#btnYapildi:hover, #btnYeni:hover, #btnKayitEkle:hover, #btnCsv:hover, #btnKaydet:hover { background: #286b43; }
+#btnYapildi:disabled, #btnKayitEkle:disabled { background: #c5ccc7; border-color: #c5ccc7; color: white; }
+#btnSil, #btnKayitSil { border-color: #b83e34; color: #b83e34; }
+#btnSil:hover, #btnKayitSil:hover { background: #f7e1de; }
+#btnSil:disabled, #btnKayitSil:disabled { color: #c9b0ac; border-color: #e3cfcc; background: #f4f6f4; }

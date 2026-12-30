@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BitkiDetay</class>
+ <widget class="QWidget" name="BitkiDetay">
+  <layout class="QVBoxLayout" name="kokDuzen">
+   <property name="spacing"><number>12</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="ustDuzen">
+     <property name="spacing"><number>14</number></property>
+     <item><widget class="QLabel" name="lblBitkiAdi"><property name="text"><string>Bitki seçilmedi</string></property></widget></item>
+     <item><widget class="QLabel" name="lblBitkiTur"><property name="text"><string></string></property></widget></item>
+     <item>
+      <spacer name="ustBosluk">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item><widget class="QLabel" name="lblBitkiSec"><property name="text"><string>Bitki:</string></property></widget></item>
+     <item><widget class="QComboBox" name="cmbBitkiSec"><property name="minimumSize"><size><width>220</width><height>0</height></size></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="icDuzen">
+     <property name="spacing"><number>20</number></property>
+     <item>
+      <widget class="QFrame" name="solPanel">
+       <property name="minimumSize"><size><width>300</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>320</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="solDuzen">
+        <property name="spacing"><number>4</number></property>
+        <item>
+         <widget class="QLabel" name="lblFoto">
+          <property name="minimumSize"><size><width>260</width><height>190</height></size></property>
+          <property name="text"><string>Bitki fotoğrafı</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item><widget class="QLabel" name="lblKonumAd"><property name="text"><string>Konum</string></property></widget></item>
+        <item><widget class="QLabel" name="lblKonum"><property name="text"><string>-</string></property></widget></item>
+        <item><widget class="QLabel" name="lblIsikAd"><property name="text"><string>Işık ihtiyacı</string></property></widget></item>
+        <item><widget class="QLabel" name="lblIsik"><property name="text"><string>-</string></property></widget></item>
+        <item><widget class="QLabel" name="lblSulamaAd"><property name="text"><string>Sulama aralığı</string></property></widget></item>
+        <item><widget class="QLabel" name="lblSulamaAraligi"><property name="text"><string>-</string></property></widget></item>
+        <item><widget class="QLabel" name="lblGubreAd"><property name="text"><string>Gübre aralığı</string></property></widget></item>
+        <item><widget class="QLabel" name="lblGubreAraligi"><property name="text"><string>-</string></property></widget></item>
+        <item><widget class="QLabel" name="lblEdinmeAd"><property name="text"><string>Edinme tarihi</string></property></widget></item>
+        <item><widget class="QLabel" name="lblEdinme"><property name="text"><string>-</string></property></widget></item>
+        <item><widget class="QLabel" name="lblNotAd"><property name="text"><string>Not</string></property></widget></item>
+        <item><widget class="QLabel" name="lblNot"><property name="text"><string>-</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+        <item>
+         <spacer name="solBosluk">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="solButonDuzen">
+          <item><widget class="QPushButton" name="btnDuzenle"><property name="text"><string>Düzenle</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnSil"><property name="text"><string>Sil</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="sagDuzen">
+       <property name="spacing"><number>10</number></property>
+       <item>
+        <layout class="QHBoxLayout" name="kartDuzen">
+         <property name="spacing"><number>16</number></property>
+         <item>
+          <widget class="QFrame" name="kartSulama">
+           <layout class="QVBoxLayout" name="kartSulamaDuzen">
+            <item><widget class="QLabel" name="lblSulamaBaslik"><property name="text"><string>Sonraki sulama</string></property></widget></item>
+            <item><widget class="QLabel" name="lblSonrakiSulama"><property name="text"><string>-</string></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="kartGubre">
+           <layout class="QVBoxLayout" name="kartGubreDuzen">
+            <item><widget class="QLabel" name="lblGubreBaslik"><property name="text"><string>Sonraki gübreleme</string></property></widget></item>
+            <item><widget class="QLabel" name="lblSonrakiGubre"><property name="text"><string>-</string></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item><widget class="QLabel" name="lblGecmisBaslik"><property name="text"><string>Bakım geçmişi</string></property></widget></item>
+       <item><widget class="QTableWidget" name="tblGecmis"/></item>
+       <item>
+        <layout class="QHBoxLayout" name="kayitButonDuzen">
+         <property name="spacing"><number>12</number></property>
+         <item><widget class="QPushButton" name="btnKayitDuzenle"><property name="text"><string>Kaydı Düzenle</string></property></widget></item>
+         <item><widget class="QPushButton" name="btnKayitSil"><property name="text"><string>Kaydı Sil</string></property></widget></item>
+         <item>
+          <spacer name="kayitButonBosluk">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grpYeniKayit">
+         <property name="title"><string>Yeni bakım kaydı</string></property>
+         <layout class="QGridLayout" name="yeniKayitDuzen">
+          <property name="horizontalSpacing"><number>12</number></property>
+          <item row="0" column="0">
+           <widget class="QDateEdit" name="dteTarih">
+            <property name="calendarPopup"><bool>true</bool></property>
+            <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+           </widget>
+          </item>
+          <item row="0" column="1"><widget class="QComboBox" name="cmbTur"/></item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QLineEdit" name="txtNot"><property name="placeholderText"><string>Not (isteğe bağlı)</string></property></widget>
+          </item>
+          <item row="1" column="2"><widget class="QPushButton" name="btnKayitEkle"><property name="text"><string>Kaydı Ekle</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

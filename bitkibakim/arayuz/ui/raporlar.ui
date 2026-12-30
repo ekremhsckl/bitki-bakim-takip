@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Raporlar</class>
+ <widget class="QWidget" name="Raporlar">
+  <layout class="QVBoxLayout" name="kokDuzen">
+   <property name="spacing"><number>12</number></property>
+   <item><widget class="QLabel" name="lblBaslik"><property name="text"><string>Raporlar</string></property></widget></item>
+   <item>
+    <layout class="QHBoxLayout" name="filtreDuzen">
+     <property name="spacing"><number>12</number></property>
+     <item><widget class="QComboBox" name="cmbDonem"><property name="minimumSize"><size><width>200</width><height>0</height></size></property></widget></item>
+     <item><widget class="QComboBox" name="cmbTur"><property name="minimumSize"><size><width>200</width><height>0</height></size></property></widget></item>
+     <item>
+      <spacer name="filtreBosluk">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item><widget class="QPushButton" name="btnCsv"><property name="text"><string>CSV Olarak Dışa Aktar</string></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="grafikDuzen">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="grafikAylikKutu">
+       <layout class="QVBoxLayout" name="grafikAylikDuzen">
+        <item><widget class="QLabel" name="lblAylikBaslik"><property name="text"><string>Aylık bakım sayısı</string></property></widget></item>
+        <item><layout class="QVBoxLayout" name="grafikAylikAlan"/></item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="grafikDagilimKutu">
+       <layout class="QVBoxLayout" name="grafikDagilimDuzen">
+        <item><widget class="QLabel" name="lblDagilimBaslik"><property name="text"><string>Bakım türüne göre dağılım</string></property></widget></item>
+        <item><layout class="QVBoxLayout" name="grafikDagilimAlan"/></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="ozetDuzen">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="kartEnCok">
+       <property name="minimumSize"><size><width>0</width><height>96</height></size></property>
+       <layout class="QVBoxLayout" name="kartEnCokDuzen">
+        <item><widget class="QLabel" name="lblEnCokBaslik"><property name="text"><string>En çok bakım gerektiren bitki</string></property></widget></item>
+        <item><widget class="QLabel" name="lblEnCok"><property name="text"><string>-</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="kartGecikmeOrani">
+       <property name="minimumSize"><size><width>0</width><height>96</height></size></property>
+       <layout class="QVBoxLayout" name="kartGecikmeDuzen">
+        <item><widget class="QLabel" name="lblGecikmeBaslik"><property name="text"><string>Geciken bakım oranı</string></property></widget></item>
+        <item><widget class="QLabel" name="lblGecikmeOrani"><property name="text"><string>-</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="kartBuAy">
+       <property name="minimumSize"><size><width>0</width><height>96</height></size></property>
+       <layout class="QVBoxLayout" name="kartBuAyDuzen">
+        <item><widget class="QLabel" name="lblBuAyBaslik"><property name="text"><string>Bu ay yapılan bakım</string></property></widget></item>
+        <item><widget class="QLabel" name="lblBuAy"><property name="text"><string>-</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

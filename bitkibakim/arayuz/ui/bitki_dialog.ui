@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BitkiDialog</class>
+ <widget class="QDialog" name="BitkiDialog">
+  <property name="windowTitle"><string>Bitki Bilgileri</string></property>
+  <property name="modal"><bool>true</bool></property>
+  <property name="minimumSize"><size><width>460</width><height>0</height></size></property>
+  <layout class="QVBoxLayout" name="kokDuzen">
+   <property name="spacing"><number>14</number></property>
+   <item><widget class="QLabel" name="lblBaslik"><property name="text"><string>Yeni Bitki</string></property></widget></item>
+   <item>
+    <layout class="QFormLayout" name="formDuzen">
+     <property name="horizontalSpacing"><number>16</number></property>
+     <property name="verticalSpacing"><number>10</number></property>
+     <item row="0" column="0"><widget class="QLabel" name="lblAdEtiket"><property name="text"><string>Bitki adı *</string></property></widget></item>
+     <item row="0" column="1"><widget class="QLineEdit" name="txtAd"><property name="placeholderText"><string>örn. Monstera</string></property></widget></item>
+     <item row="1" column="0"><widget class="QLabel" name="lblTurEtiket"><property name="text"><string>Tür</string></property></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="txtTur"><property name="placeholderText"><string>örn. Monstera deliciosa</string></property></widget></item>
+     <item row="2" column="0"><widget class="QLabel" name="lblKonumEtiket"><property name="text"><string>Konum *</string></property></widget></item>
+     <item row="2" column="1">
+      <layout class="QHBoxLayout" name="konumDuzen">
+       <item><widget class="QComboBox" name="cmbKonum"/></item>
+       <item><widget class="QPushButton" name="btnKonumEkle"><property name="text"><string>Yeni Konum</string></property></widget></item>
+      </layout>
+     </item>
+     <item row="3" column="0"><widget class="QLabel" name="lblIsikEtiket"><property name="text"><string>Işık ihtiyacı</string></property></widget></item>
+     <item row="3" column="1"><widget class="QComboBox" name="cmbIsik"/></item>
+     <item row="4" column="0"><widget class="QLabel" name="lblSulamaEtiket"><property name="text"><string>Sulama aralığı (gün) *</string></property></widget></item>
+     <item row="4" column="1"><widget class="QLineEdit" name="txtSulama"><property name="placeholderText"><string>örn. 7</string></property></widget></item>
+     <item row="5" column="0"><widget class="QLabel" name="lblGubreEtiket"><property name="text"><string>Gübre aralığı (gün) *</string></property></widget></item>
+     <item row="5" column="1"><widget class="QLineEdit" name="txtGubre"><property name="placeholderText"><string>örn. 30</string></property></widget></item>
+     <item row="6" column="0"><widget class="QLabel" name="lblEdinmeEtiket"><property name="text"><string>Edinme tarihi *</string></property></widget></item>
+     <item row="6" column="1">
+      <widget class="QDateEdit" name="dteEdinme">
+       <property name="calendarPopup"><bool>true</bool></property>
+       <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+      </widget>
+     </item>
+     <item row="7" column="0"><widget class="QLabel" name="lblFotoEtiket"><property name="text"><string>Fotoğraf</string></property></widget></item>
+     <item row="7" column="1">
+      <layout class="QHBoxLayout" name="fotoDuzen">
+       <item><widget class="QLineEdit" name="txtFoto"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>İsteğe bağlı</string></property></widget></item>
+       <item><widget class="QPushButton" name="btnFotoSec"><property name="text"><string>Seç...</string></property></widget></item>
+      </layout>
+     </item>
+     <item row="8" column="0"><widget class="QLabel" name="lblNotEtiket"><property name="text"><string>Not</string></property></widget></item>
+     <item row="8" column="1"><widget class="QPlainTextEdit" name="txtNot"><property name="minimumSize"><size><width>0</width><height>70</height></size></property><property name="maximumSize"><size><width>16777215</width><height>70</height></size></property></widget></item>
+    </layout>
+   </item>
+   <item><widget class="QLabel" name="lblZorunlu"><property name="text"><string>* ile işaretli alanlar zorunludur.</string></property></widget></item>
+   <item>
+    <widget class="QDialogButtonBox" name="butonKutusu">
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Save</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
