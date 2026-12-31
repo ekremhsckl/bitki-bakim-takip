@@ -1,6 +1,5 @@
 from bitkibakim import ornek_veri
 from bitkibakim.planlayici import BakimPlanlayici
-from bitkibakim.veritabani import VeritabaniYoneticisi
 
 from .conftest import BUGUN
 
@@ -27,8 +26,9 @@ def test_ornek_veride_bekleyen_ve_geciken_bakim_var(db):
 
 
 def test_ornek_veri_tekrar_ayni_sonucu_verir(db):
-    db2 = VeritabaniYoneticisi(":memory:")
     ornek_veri.yukle(db, bugun=BUGUN)
-    ornek_veri.yukle(db2, bugun=BUGUN)
-    assert db.tum_bakim_kayitlari() == db2.tum_bakim_kayitlari()
-    db2.kapat()
+    ilk = db.tum_bakim_kayitlari()
+    for koleksiyon in ("konum", "bitki", "bakim_kaydi"):
+        db._db[koleksiyon].delete_many({})
+    ornek_veri.yukle(db, bugun=BUGUN)
+    assert db.tum_bakim_kayitlari() == ilk

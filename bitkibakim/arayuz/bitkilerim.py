@@ -12,7 +12,7 @@ from .ortak import (RENK_BUGUN_ARKA, RENK_GECIKEN_ARKA, RENK_GECIKEN_YAZI, bilgi
 
 class BitkilerimSayfasi(QWidget):
     veri_degisti = pyqtSignal()
-    detay_istendi = pyqtSignal(int)
+    detay_istendi = pyqtSignal(str)
     durum_mesaji = pyqtSignal(str)
 
     def __init__(self, planlayici, parent=None):

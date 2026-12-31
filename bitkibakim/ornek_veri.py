@@ -42,6 +42,7 @@ def yukle(veritabani, bugun=None):
     bugun = bugun or date.today()
     rng = random.Random(2026)
     konumlar = {ad: veritabani.konum_ekle(Konum(ad, isik)) for ad, isik in KONUMLAR}
+    kayitlar = []
     for (ad, tur, konum, isik, sulama, gubre, son_s, son_g) in BITKILER:
         edinme = bugun - timedelta(days=rng.randint(150, 220))
         bitki = veritabani.bitki_ekle(Bitki(
@@ -50,11 +51,12 @@ def yukle(veritabani, bugun=None):
         alt_sinir = max(edinme, bugun - timedelta(days=180))
         for bakim, son, aralik in (("Sulama", son_s, sulama), ("Gübreleme", son_g, gubre)):
             for tarih in _gecmis_uret(rng, son, aralik, bugun, alt_sinir):
-                veritabani.bakim_ekle(BakimKaydi(bitki.id, tarih, bakim,
-                                                 rng.choice(NOTLAR), bugun=bugun))
+                kayitlar.append(BakimKaydi(bitki.id, tarih, bakim,
+                                           rng.choice(NOTLAR), bugun=bugun))
         for bakim in ("Budama", "Saksı değişimi"):
             if rng.random() < 0.35:
                 gun = rng.randint(10, max(11, (bugun - edinme).days - 1))
-                veritabani.bakim_ekle(BakimKaydi(
+                kayitlar.append(BakimKaydi(
                     bitki.id, bugun - timedelta(days=gun), bakim, bugun=bugun))
+    veritabani.bakimlari_ekle(kayitlar)
     return len(BITKILER)

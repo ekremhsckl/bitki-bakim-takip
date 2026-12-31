@@ -58,7 +58,7 @@ def test_bitki_delete_ve_kayitlar_silinir(db):
 
 def test_olmayan_bitki_silinemez(db):
     with pytest.raises(VeritabaniHatasi, match="bulunamadı"):
-        db.bitki_sil(999)
+        db.bitki_sil("yok")
 
 
 def test_son_bakim_tarihleri_listeye_gelir(db):
@@ -103,14 +103,12 @@ def test_tum_bakim_kayitlari_filtreleri(db):
     assert len(sadece) == 1 and sadece[0]["bitki"] == "Orkide" and sadece[0]["konum"] == "Salon"
 
 
-def test_veriler_kalicidir(tmp_path):
-    yol = tmp_path / "test.db"
-    db1 = VeritabaniYoneticisi(yol)
+def test_veriler_kalicidir(baglan):
+    db1 = baglan()
     bitki_ekle(db1, db1.konum_ekle(Konum("Salon", "Orta")))
     db1.kapat()
-    db2 = VeritabaniYoneticisi(yol)
+    db2 = baglan()
     assert [b.ad for b in db2.bitkileri_getir()] == ["Orkide"]
-    db2.kapat()
 
 
 def test_bakim_kaydi_guncelle_ve_sil(db):
@@ -125,6 +123,34 @@ def test_bakim_kaydi_guncelle_ve_sil(db):
 
 def test_olmayan_bakim_kaydi_hata_verir(db):
     with pytest.raises(VeritabaniHatasi, match="bulunamadı"):
-        db.bakim_sil(999)
+        db.bakim_sil("yok")
     with pytest.raises(VeritabaniHatasi, match="bulunamadı"):
-        db.bakim_guncelle(BakimKaydi(1, date(2026, 10, 1), "Sulama", id=999))
+        db.bakim_guncelle(BakimKaydi(1, date(2026, 10, 1), "Sulama", id="yok"))
+
+
+def test_olmayan_bitkiye_veya_konuma_kayit_eklenemez(db):
+    with pytest.raises(VeritabaniHatasi, match="bitkisi bulunamadı"):
+        db.bakim_ekle(BakimKaydi("yok", date(2026, 10, 1), "Sulama"))
+    with pytest.raises(VeritabaniHatasi, match="konumu bulunamadı"):
+        db.bitki_ekle(Bitki(ad="Orkide", konum_id="yok"))
+
+
+def test_kimlikler_metin_olarak_doner(db):
+    k = konum_ekle(db)
+    b = bitki_ekle(db, k)
+    kayit = db.bakim_ekle(BakimKaydi(b.id, date(2026, 10, 1), "Sulama"))
+    assert all(isinstance(x, str) for x in (k.id, b.id, kayit.id))
+    assert db.bitki_getir(b.id).konum_id == k.id
+
+
+def test_sunucu_yoksa_anlasilir_hata(monkeypatch):
+    monkeypatch.setattr("bitkibakim.veritabani.ZAMAN_ASIMI_MS", 200)
+    with pytest.raises(VeritabaniHatasi, match="bağlanılamadı") as hata:
+        VeritabaniYoneticisi("mongodb://kullanici:gizli@localhost:1")
+    assert "gizli" not in str(hata.value)
+
+
+@pytest.mark.parametrize("adres", ["bu-bir-adres-degil", "mongodb://localhost:abc"])
+def test_gecersiz_adres_hata_verir(adres):
+    with pytest.raises(VeritabaniHatasi):
+        VeritabaniYoneticisi(adres)
